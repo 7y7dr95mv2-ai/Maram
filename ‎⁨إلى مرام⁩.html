@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إلى مرام</title>
+<meta name="claude:search" content="A small gift page for a friend named Maram. Rose petals drift down and a rose garden blooms; tapping each rose reveals a short thank-you message in Arabic. Soft pink, romantic and calm. Also known as a digital bouquet or thank-you card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1f3;--fg:#5a1f2e;--soft:#b5495f;--card:#ffffffcc;--rose:#d6366a;--leaf:#4d8a5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1219;--fg:#ffe3e9;--soft:#f19ab0;--card:#3d1a25cc;--rose:#ff5c8a;--leaf:#7fc08e}}
+:root[data-theme="dark"]{--bg:#2a1219;--fg:#ffe3e9;--soft:#f19ab0;--card:#3d1a25cc;--rose:#ff5c8a;--leaf:#7fc08e}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:'Aref Ruqaa','Amiri',Georgia,serif;text-align:center;overflow-x:hidden}
+h1{font-size:3.4rem;font-weight:700;margin:2rem 1rem .3rem;color:var(--rose)}
+.sub{color:var(--soft);font-size:1.2rem;margin:0 1rem 1.5rem}
+.garden{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:460px;margin:0 auto;padding:0 1rem}
+.rose{background:none;border:0;cursor:pointer;font-size:3.4rem;line-height:1;padding:.5rem;transition:transform .3s;animation:sway 3s ease-in-out infinite}
+.rose:nth-child(2n){animation-delay:-1s}.rose:nth-child(3n){animation-delay:-2s}
+.rose:active{transform:scale(1.3)}
+@keyframes sway{50%{transform:rotate(6deg) translateY(-4px)}}
+.msg{max-width:440px;margin:1.5rem auto;padding:1.2rem 1.4rem;background:var(--card);border-radius:18px;font-size:1.35rem;line-height:1.9;min-height:4.5rem;box-shadow:0 4px 18px #d6366a22}
+.hint{color:var(--soft);font-size:1rem;margin:1rem}
+.petal{position:fixed;top:-30px;font-size:1.2rem;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.4}}
+.end{margin:2rem 1rem 3rem;font-size:1.5rem;color:var(--rose)}
+</style>
+</head>
+<body>
+<h1>مرام 🌹</h1>
+<p class="sub">وردة لكل حاجة عملتيها</p>
+<div class="garden" id="g"></div>
+<div class="msg" id="m">اضغطي على أي وردة 🌷</div>
+<p class="hint" id="h"></p>
+<p class="end">شكراً إنك كنتي موجودة. 🤍</p>
+<script>
+var notes=[
+"في وقت كنت محتاج فيه حد يسمعني، كنتي أنتِ.",
+"سمعتيني من غير ما تحكمي عليّ.",
+"كلامك كان بيطمّني أكتر مما تتخيلي.",
+"ساعدتيني أقف على رجلي تاني، ومش هنسى ده.",
+"وجودك في حياتي نعمة، والله.",
+"أنتِ أكبر مني سناً، بس قلبك أكبر من كده كمان.",
+"شكراً إنك صدّقتي فيّا لما أنا ماصدقتش.",
+"أنتِ زي الورد: هادية وجميلة وريحتها بتفضل.",
+"ربنا يرزقك من الخير اللي إنتي بتدّيه للناس."
+];
+var g=document.getElementById('g'),m=document.getElementById('m'),h=document.getElementById('h'),seen={},n=0,last=-1;
+notes.forEach(function(t,i){
+ var b=document.createElement('button');b.className='rose';b.textContent=['🌹','🌷','🌸','🌹','🌺','🌹','🌷','🌸','🌹'][i];
+ b.onclick=function(){m.textContent=t;petals();if(!seen[i]){seen[i]=1;n++;h.textContent=n+' من '+notes.length;if(n===notes.length)h.textContent='فتحتي كل الورود. 💐 دي كلها ليكي.';}};
+ g.appendChild(b);
+});
+function petals(){for(var i=0;i<10;i++){var p=document.createElement('div');p.className='petal';p.textContent='🌸';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(p);setTimeout(function(x){x.remove()},6500,p);}}
+petals();
+</script>
+</body>
+</html>
